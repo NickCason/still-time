@@ -91,6 +91,7 @@ body {
 h1,
 h2,
 h3 {
+  scroll-margin-top: 4.5rem;
   line-height: 1.15;
   margin: 0;
   font-weight: 750;
