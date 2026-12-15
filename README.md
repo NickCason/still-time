@@ -8,6 +8,14 @@ Still Time is a free web app for the moment after something happens: a condom br
 
 It runs entirely on your device. There is no server, account, cookie or analytics, and it works offline once loaded.
 
+<table>
+  <tr>
+    <td><img src="docs/home.png" width="260" alt="Home: a live ruler shows real windows, from 2 business days to 90 days, counted from this minute"></td>
+    <td><img src="docs/layoff.png" width="260" alt="After a layoff: two windows still open, COBRA closes February 12"></td>
+    <td><img src="docs/debit-dark.png" width="260" alt="Dark mode: report a stolen debit card within 2 business days to cap your loss at $50"></td>
+  </tr>
+</table>
+
 ## Why
 
 People lose treatments, money and rights every day without being wrong about anything. They were late.
