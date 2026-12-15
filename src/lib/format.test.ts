@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { DateTime, Settings } from 'luxon';
-import { durationParts, durationWords, momentLabel } from './format';
+import { durationParts, durationWords, midSentence, momentLabel } from './format';
 
 Settings.defaultLocale = 'en-US';
 const H = 3_600_000;
@@ -37,4 +37,15 @@ describe('momentLabel', () => {
   it('weekday within the week', () => expect(momentLabel(DateTime.fromISO('2026-12-17T20:00', { zone: 'America/Chicago' }), now)).toBe('Thursday, 8:00 PM'));
   it('year shown when it differs', () =>
     expect(momentLabel(DateTime.fromISO('2027-02-17T23:59', { zone: 'America/Chicago' }), now)).toBe('February 17, 2027, 11:59 PM'));
+});
+
+describe('midSentence', () => {
+  it('keeps acronyms', () => {
+    expect(midSentence('IRS deficiency notice')).toBe('IRS deficiency notice');
+    expect(midSentence('COBRA election')).toBe('COBRA election');
+  });
+  it('lower-cases an ordinary first word only', () => {
+    expect(midSentence('File a charge with the EEOC')).toBe('file a charge with the EEOC');
+    expect(midSentence('Choose COBRA (or not)')).toBe('choose COBRA (or not)');
+  });
 });

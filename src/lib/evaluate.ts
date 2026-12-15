@@ -15,6 +15,8 @@ export interface Evaluated {
   totalMs: number;
   elapsedMs: number;
   doneAt?: DateTime;
+  /** The start was a date with no time of day. */
+  startIsDay?: boolean;
   /** For follow-up clocks waiting on the person's action. */
   parent?: Clock;
   /** Question labels still needed. */
@@ -91,7 +93,7 @@ export function evaluateSituation(
         continue;
       }
       const start = r?.start?.at;
-      out.push({ ...base, status: 'asap', start, elapsedMs: start ? now.toMillis() - start.toMillis() : 0 });
+      out.push({ ...base, status: 'asap', start, startIsDay: r?.start?.assumedTime, elapsedMs: start ? now.toMillis() - start.toMillis() : 0 });
       continue;
     }
 

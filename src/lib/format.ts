@@ -91,3 +91,10 @@ export function dayLabel(d: DateTime, now: DateTime): string {
 export function shortDay(d: DateTime): string {
   return d.toLocaleString({ month: 'short', day: 'numeric' });
 }
+
+/** Lower-case the first letter for mid-sentence use, unless the first word is an acronym ("IRS", "COBRA"). */
+export function midSentence(title: string): string {
+  const first = title.split(/\s+/)[0] ?? '';
+  if (first.length > 1 && first === first.toUpperCase()) return title;
+  return title.charAt(0).toLowerCase() + title.slice(1);
+}

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { DateTime } from 'luxon';
   import type { Evaluated } from '../evaluate';
-  import { durationParts, durationWords, momentLabel } from '../format';
+  import { dayLabel, durationParts, durationWords, momentLabel } from '../format';
   import { describeSpan } from '../engine/compute';
 
   let {
@@ -58,7 +58,11 @@
     <div class="count">
       <p class="big asap">As soon as you can</p>
       {#if item.start}
-        <p class="when">Started {momentLabel(item.start, now)}, {durationWords(Math.max(60_000, item.elapsedMs))} ago.</p>
+        {#if item.startIsDay}
+          <p class="when">Since {dayLabel(item.start, now).replace(/^(Today|Yesterday|Tomorrow)$/, (w) => w.toLowerCase())}.</p>
+        {:else}
+          <p class="when">Started {momentLabel(item.start, now)}, {durationWords(Math.max(60_000, item.elapsedMs))} ago.</p>
+        {/if}
       {/if}
     </div>
   {:else if item.status === 'closed'}

@@ -5,7 +5,7 @@
   import { answersFor, doneFor, clock, zone, isSaved, save, forget, touch, setFast, route, work } from '../state.svelte';
   import { byId } from '../data';
   import { DateTime } from 'luxon';
-  import { momentLabel, dayLabel, durationWords } from '../format';
+  import { momentLabel, dayLabel, durationWords, midSentence } from '../format';
   import type { Question } from '../engine/types';
   import Ruler from './Ruler.svelte';
   import Plate from './Plate.svelte';
@@ -190,7 +190,7 @@
       </h2>
       {#if first}
         <p class="first">
-          The first one closes {momentLabel(first.closes!, now)}, in {durationWords(first.remainingMs)}: {first.clock.title.toLowerCase()}.
+          The first one closes {momentLabel(first.closes!, now)}, in {durationWords(first.remainingMs)}: {midSentence(first.clock.title)}.
         </p>
       {/if}
       <section class="print-only" aria-hidden="true">
