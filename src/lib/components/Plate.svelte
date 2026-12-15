@@ -52,7 +52,7 @@
   {:else if item.status === 'asap' && theirs}
     <div class="count">
       <p class="big asap">In effect now</p>
-      {#if item.start}<p class="when">Since {momentLabel(item.start, now)}. No end date.</p>{/if}
+      {#if item.start}<p class="when">Since {inSentence(momentLabel(item.start, now))}. No end date.</p>{/if}
     </div>
   {:else if item.status === 'asap'}
     <div class="count">
@@ -61,7 +61,7 @@
         {#if item.startIsDay}
           <p class="when">Since {dayLabel(item.start, now).replace(/^(Today|Yesterday|Tomorrow)$/, (w) => w.toLowerCase())}.</p>
         {:else}
-          <p class="when">Started {momentLabel(item.start, now)}, {durationWords(Math.max(60_000, item.elapsedMs))} ago.</p>
+          <p class="when">Started {inSentence(momentLabel(item.start, now))}, {durationWords(Math.max(60_000, item.elapsedMs))} ago.</p>
         {/if}
       {/if}
     </div>
