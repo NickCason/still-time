@@ -167,7 +167,10 @@ export const court: Situation[] = [
         appliesIf: { decision: '__set' },
         stakes: 'If you disagree with FEMA’s decision, including a denial for missing paperwork, you have 60 days from the date on the decision letter to appeal in writing.',
         window: { from: 'decision', span: { amount: 60, unit: 'days' } },
-        actions: ['Write a signed letter explaining why the decision is wrong, include your application number and documents, and send it to the address on the letter or upload it online.'],
+        actions: [
+          'Explain in writing why the decision is wrong, or send documents that show it (receipts, repair estimates, proof you live there). A signature isn’t required.',
+          'Upload it in your DisasterAssistance.gov account, or mail or fax it as the letter says, with your application number on every page.',
+        ],
         afterClose: 'Call FEMA anyway at 1-800-621-3362 and ask about options, and contact disaster legal services (from the American Bar Association) for free help.',
         sources: [
           {
@@ -175,6 +178,12 @@ export const court: Situation[] = [
             title: 'FEMA, appeals',
             url: 'https://www.ecfr.gov/current/title-44/section-206.115',
             quote: 'Applicants must file their appeal within 60 days after the date that we notify the applicant of the award or denial of assistance.',
+          },
+          {
+            cite: '44 CFR 206.115',
+            title: 'FEMA, what an appeal must include',
+            url: 'https://www.ecfr.gov/current/title-44/section-206.115',
+            quote: 'Appeals must include a written explanation or verifiable documentation for the appeal and meet the requirements of § 206.117, as applicable.',
           },
         ],
       },

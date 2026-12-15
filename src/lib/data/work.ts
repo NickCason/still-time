@@ -119,7 +119,11 @@ export const work: Situation[] = [
         stakes:
           'Losing job-based coverage opens a 60-day special enrollment period at HealthCare.gov or your state’s marketplace, counted from the day coverage ends. With lower income you may pay little or nothing, or qualify for Medicaid.',
         window: { from: 'coverage_end', span: { amount: 60, unit: 'days' } },
-        actions: ['Apply at HealthCare.gov (or your state’s marketplace), or call 1-800-318-2596.', 'Medicaid has no enrollment deadline. You can apply any time.'],
+        actions: [
+          'Apply at HealthCare.gov (or your state’s marketplace), or call 1-800-318-2596. You can apply up to 60 days before your coverage ends, to avoid a gap.',
+          'Keep proof that you lost coverage, such as your termination letter or COBRA notice. From January 1, 2027, HealthCare.gov checks it before you can enroll.',
+          'Medicaid has no enrollment deadline. You can apply any time.',
+        ],
         afterClose: 'Apply for Medicaid if your income may qualify; it’s open all year. Otherwise, the next chance is open enrollment in the fall.',
         sources: [
           {
@@ -134,6 +138,13 @@ export const work: Situation[] = [
             url: 'https://www.healthcare.gov/coverage-outside-open-enrollment/special-enrollment-period/',
             quote:
               'You may qualify for a Special Enrollment Period if you or anyone in your household lost qualifying health coverage in the past 60 days OR expects to lose coverage in the next 60 days.',
+          },
+          {
+            cite: '45 CFR 155.420(g)',
+            title: 'Pre-enrollment verification of special enrollment periods',
+            url: 'https://www.ecfr.gov/current/title-45/section-155.420',
+            quote:
+              'Beginning January 1, 2027, unless a request for modification is granted in accordance with § 155.315(h), Exchanges on the Federal platform must conduct pre-enrollment verification of new applicants\' eligibility for special enrollment periods under this section.',
           },
         ],
       },

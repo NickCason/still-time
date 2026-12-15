@@ -502,8 +502,14 @@ export const government: Situation[] = [
         urgency: 'urgent',
         appliesIf: { urgent: true },
         startsWhen: 'you appeal',
-        stakes: 'For urgent care, the plan must decide your appeal as fast as your condition requires, and within 72 hours at most.',
-        window: { from: 'done:internal', span: { amount: 72, unit: 'hours' } },
+        stakes:
+          'For urgent care, the plan must decide your appeal as fast as your condition requires. The federal claims rule says within 72 hours; HealthCare.gov’s guidance says within 4 business days. We show the later of the two.',
+        window: {
+          label: 'the federal claims regulation (72 hours)',
+          from: 'done:internal',
+          span: { amount: 72, unit: 'hours' },
+          or: [{ label: 'HealthCare.gov’s guidance (4 business days)', from: 'done:internal', span: { amount: 4, unit: 'business_days', calendar: 'federal_weekdays' } }],
+        },
         actions: ['If they miss it, you can go straight to external review.'],
         afterClose: 'Request an expedited external review, and call your state insurance department.',
         sources: [
@@ -512,6 +518,12 @@ export const government: Situation[] = [
             title: 'ERISA claims procedure, urgent care claims',
             url: 'https://www.ecfr.gov/current/title-29/section-2560.503-1',
             quote: 'as soon as possible, taking into account the medical exigencies, but not later than 72 hours after receipt of the claimant\'s request for review of an adverse benefit determination by the plan.',
+          },
+          {
+            cite: 'HealthCare.gov',
+            title: 'Internal appeals (urgent care)',
+            url: 'https://www.healthcare.gov/appeal-insurance-company-decision/internal-appeals/',
+            quote: 'and at least within 4 business days after your request is received.',
           },
         ],
       },
@@ -635,6 +647,7 @@ export const government: Situation[] = [
         ],
         afterClose:
           'You can still challenge the tax by paying it and filing a refund claim, or ask the IRS for an audit reconsideration. Contact the Taxpayer Advocate Service.',
+        notes: ['Courts disagree about whether a late petition can ever be accepted. The Tax Court says no. Don’t count on an exception.'],
         sources: [
           {
             cite: '26 U.S.C. 6213(a)',
@@ -700,6 +713,7 @@ export const government: Situation[] = [
         window: { from: 'notice_date', span: { amount: 30, unit: 'days' }, rollForward: 'federal_weekdays' },
         actions: ['File Form 12153 (Request for a Collection Due Process or Equivalent Hearing) at the address on the notice.', 'Keep proof of mailing.'],
         afterClose: 'Ask for an “equivalent hearing” instead (see the next clock). It gives a review but no Tax Court appeal.',
+        notes: ['The IRS’s own help pages count the 30 days from when you receive the notice; the regulation counts from the date on it. We use the earlier.'],
         sources: [
           {
             cite: '26 CFR 301.6330-1(b)(1)',
