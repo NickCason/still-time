@@ -17,6 +17,27 @@ const POISON_BATTERY = 'https://www.poison.org/battery/guideline';
 const MEDLINE_AMPUTATION = 'https://medlineplus.gov/ency/article/000006.htm';
 const AAOS_FINGERTIP = 'https://www.orthoinfo.org/en/diseases--conditions/fingertip-injuries-and-amputations';
 
+const MMWR_NPEP_2025 = 'https://www.cdc.gov/mmwr/volumes/74/rr/rr7401a1.htm';
+const USPHS_OPEP_2025 =
+  'https://www.cambridge.org/core/journals/infection-control-and-hospital-epidemiology/article/2025-us-public-health-service-guidelines-for-the-management-of-occupational-exposures-to-human-immunodeficiency-virus-and-recommendations-for-postexposure-prophylaxis-in-healthcare-settings/A410E90C8C13C8B9FB417C7F42051D2A';
+const MMWR_HBV_2018 = 'https://www.cdc.gov/mmwr/volumes/67/rr/rr6701a1.htm';
+const MMWR_HCV_2020 = 'https://www.cdc.gov/mmwr/volumes/69/rr/rr6906a1.htm';
+const CDC_SPR_EC = 'https://www.cdc.gov/contraception/hcp/usspr/emergency-contraception.html';
+const ELLA_LABEL = 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2bf93d23-cddd-4613-9066-5b5fa090404b';
+const PLANB_LABEL = 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6ce6b40e-14ac-47bd-a648-ddf9e452e559';
+const FDA_PLANB = 'https://www.fda.gov/drugs/postmarket-drug-safety-information-patients-and-providers/plan-b-one-step-15-mg-levonorgestrel-information';
+const DOJ_PROTOCOL = 'https://www.justice.gov/ovw/media/1367191/dl';
+const CDC_STI_SA = 'https://www.cdc.gov/std/treatment-guidelines/sexual-assault-adults.htm';
+const WHO_RABIES = 'https://www.who.int/news-room/fact-sheets/detail/rabies';
+const CDC_HAN_533 = 'https://www.cdc.gov/han/php/notices/han00533.html';
+const ACIP_RABIES_2008 = 'https://www.cdc.gov/mmwr/preview/mmwrhtml/rr5703a1.htm';
+const CDC_RABIES_PEP = 'https://www.cdc.gov/rabies/hcp/clinical-care/post-exposure-prophylaxis.html';
+const CDC_RABIES_DX = 'https://www.cdc.gov/rabies/hcp/diagnosis/index.html';
+const MMWR_BAT_2026 = 'https://www.cdc.gov/mmwr/volumes/75/wr/mm7502a4.htm';
+const CDC_TETANUS = 'https://www.cdc.gov/tetanus/hcp/clinical-guidance/index.html';
+const CDC_TICK_HANDOUT = 'https://www.cdc.gov/lyme/media/pdfs/Caring-for-Patients-after-a-Tick-Bite.pdf';
+const CDC_MEASLES_VAX = 'https://www.cdc.gov/measles/hcp/vaccine-considerations/index.html';
+
 export const body: Situation[] = [
   {
     id: 'stroke',
@@ -402,5 +423,370 @@ export const body: Situation[] = [
       },
     ],
     resources: [{ name: 'Emergency', phone: '911' }],
+  },
+  {
+    id: 'hiv-exposure',
+    title: 'You might have been exposed to HIV',
+    summary: 'Sex without a condom (or the condom broke) with someone whose HIV status you don’t know, shared needles, or a needle-stick.',
+    category: 'body',
+    sensitive: true,
+    keywords: ['condom broke', 'unprotected sex', 'hiv exposure', 'pep', 'post exposure prophylaxis', 'needle stick', 'needlestick', 'shared needles', 'hepatitis exposure'],
+    scope: 'CDC guidelines (2025 HIV post-exposure prophylaxis; hepatitis B and C)',
+    checked: 'December 2026',
+    questions: [
+      { id: 'exposure', kind: 'datetime', label: 'When did it happen?', quick: ['now', '3h', 'yesterday', '2d'] },
+      {
+        id: 'route',
+        kind: 'choice',
+        label: 'How?',
+        choices: [
+          { value: 'sex', label: 'Sex' },
+          { value: 'needle', label: 'Shared needles or other injection equipment' },
+          { value: 'stick', label: 'A needle-stick or cut (at work, or a needle I found)' },
+        ],
+        defaultValue: 'sex',
+      },
+    ],
+    clocks: [
+      {
+        id: 'pep',
+        title: 'Start HIV PEP',
+        whose: 'you',
+        urgency: 'emergency',
+        stakes:
+          'PEP is a 28-day course of HIV medicine that can stop the virus from taking hold. It has to start within 72 hours of the exposure, ideally within 24, and the sooner the better.',
+        window: { from: 'exposure', span: { amount: 72, unit: 'hours' } },
+        ideal: { span: { amount: 24, unit: 'hours' }, label: 'ideally within 24 hours' },
+        actions: [
+          'Go to an emergency room, urgent care or sexual health clinic now and say: “I need PEP.” Don’t wait for test results; the first dose shouldn’t be delayed.',
+          'If you were stuck by a needle at work, report it to occupational or employee health right away too.',
+          'Ask about hepatitis B protection and testing at the same visit.',
+        ],
+        afterClose:
+          'Starting PEP after 72 hours isn’t recommended. Get an HIV test now and the follow-up tests your clinician schedules, and ask about PrEP to protect yourself from now on.',
+        sources: [
+          { cite: 'CDC nPEP guidelines, 2025', title: 'MMWR Recommendations and Reports 74(1): HIV postexposure prophylaxis', url: MMWR_NPEP_2025, quote: 'as soon as possible, and ideally within 24 hours, but no later than 72 hours after exposure.' },
+          { cite: 'CDC nPEP guidelines, 2025', title: 'MMWR Recommendations and Reports 74(1): HIV postexposure prophylaxis', url: MMWR_NPEP_2025, quote: 'Evidence is insufficient to recommend nPEP initiation later than 72 hours postexposure.' },
+          { cite: 'USPHS occupational PEP guidelines, 2025', title: 'Management of occupational exposures to HIV (2025)', url: USPHS_OPEP_2025, quote: 'Initiate PEP as soon as possible, up to 72 hours following the occupational exposure to HIV.' },
+        ],
+      },
+      {
+        id: 'hepb-blood',
+        title: 'Get hepatitis B protection',
+        whose: 'you',
+        urgency: 'urgent',
+        appliesIf: { route: ['needle', 'stick'] },
+        stakes:
+          'If you aren’t fully vaccinated against hepatitis B, a vaccine dose (and sometimes an antibody shot, HBIG) can prevent infection. It works best within 24 hours. After a needle exposure, the useful window is unlikely to be longer than 7 days.',
+        window: { from: 'exposure', span: { amount: 7, unit: 'days' } },
+        ideal: { span: { amount: 24, unit: 'hours' }, label: 'preferably within 24 hours' },
+        actions: ['Ask for hepatitis B protection at the same visit as PEP, and bring your vaccination records if you have them.'],
+        afterClose: 'Get tested, and start the vaccine series anyway: it protects you from future exposures.',
+        sources: [
+          { cite: 'CDC, MMWR 2018', title: 'Prevention of hepatitis B virus infection in the United States', url: MMWR_HBV_2018, quote: 'should receive both HBIG and HepB vaccine as soon as possible after exposure (preferably within 24 hours)' },
+          { cite: 'CDC, MMWR 2018', title: 'Prevention of hepatitis B virus infection in the United States', url: MMWR_HBV_2018, quote: 'the interval is unlikely to exceed 7 days for percutaneous exposure and 14 days for sexual exposures.' },
+        ],
+      },
+      {
+        id: 'hepb-sex',
+        title: 'Get hepatitis B protection',
+        whose: 'you',
+        urgency: 'urgent',
+        appliesIf: { route: 'sex' },
+        stakes:
+          'If you aren’t fully vaccinated against hepatitis B, a vaccine dose (and sometimes an antibody shot, HBIG) can prevent infection. It works best within 24 hours. After sex, the useful window is unlikely to be longer than 14 days.',
+        window: { from: 'exposure', span: { amount: 14, unit: 'days' } },
+        ideal: { span: { amount: 24, unit: 'hours' }, label: 'preferably within 24 hours' },
+        actions: ['Ask for hepatitis B protection at the same visit as PEP, and bring your vaccination records if you have them.'],
+        afterClose: 'Get tested, and start the vaccine series anyway: it protects you from future exposures.',
+        sources: [
+          { cite: 'CDC, MMWR 2018', title: 'Prevention of hepatitis B virus infection in the United States', url: MMWR_HBV_2018, quote: 'should receive both HBIG and HepB vaccine as soon as possible after exposure (preferably within 24 hours)' },
+          { cite: 'CDC, MMWR 2018', title: 'Prevention of hepatitis B virus infection in the United States', url: MMWR_HBV_2018, quote: 'the interval is unlikely to exceed 7 days for percutaneous exposure and 14 days for sexual exposures.' },
+        ],
+      },
+    ],
+    alsoKnow: [
+      'There is no medicine to prevent hepatitis C after an exposure. Ask for testing now and again a few weeks later; if it’s found, it can be cured.',
+      'PEP is an emergency medicine, not a regular prescription: emergency rooms can start it at any hour.',
+    ],
+    resources: [
+      { name: 'HIV.gov services locator', detail: 'Find HIV testing and PEP near you', url: 'https://locator.hiv.gov/' },
+      { name: 'Emergency room', detail: 'Can start PEP at any hour' },
+    ],
+    related: ['pregnancy-risk', 'sexual-assault'],
+  },
+  {
+    id: 'pregnancy-risk',
+    title: 'Condom broke, or sex without birth control',
+    summary: 'You might get pregnant and don’t want to. Emergency contraception works best the sooner you use it.',
+    category: 'body',
+    sensitive: true,
+    keywords: ['condom broke', 'emergency contraception', 'morning after pill', 'plan b', 'ella', 'missed pill', 'unprotected sex', 'iud', 'pregnancy scare'],
+    scope: 'CDC contraception guidance (2024) and FDA-approved labels',
+    checked: 'December 2026',
+    questions: [{ id: 'sex', kind: 'datetime', label: 'When did you have sex?', help: 'If it happened more than once, use the first time.', quick: ['now', '3h', 'yesterday', '2d'] }],
+    clocks: [
+      {
+        id: 'lng',
+        title: 'Take levonorgestrel (Plan B)',
+        whose: 'you',
+        urgency: 'urgent',
+        stakes:
+          'The levonorgestrel pill (Plan B One-Step and generics) is sold without a prescription and with no age limit. Its label says to take it within 72 hours, and the sooner the better.',
+        window: { from: 'sex', span: { amount: 72, unit: 'hours' } },
+        actions: ['Buy it at a pharmacy or store (it’s often on the shelf) and take it as soon as you can.'],
+        afterClose: 'Ulipristal (ella) or a copper IUD work better from day 3 to day 5. See the clocks below.',
+        sources: [
+          { cite: 'FDA label, Plan B One-Step', title: 'Plan B One-Step (DailyMed)', url: PLANB_LABEL, quote: 'take as soon as possible within 72 hours (3 days) after unprotected sex. The sooner you take it the better it will work.' },
+          { cite: 'FDA', title: 'Plan B One-Step information', url: FDA_PLANB, quote: 'On June 20, 2013, FDA approved PBOS for nonprescription use without age restrictions.' },
+          { cite: 'CDC U.S. SPR 2024', title: 'Emergency contraception', url: CDC_SPR_EC, quote: 'pregnancy rates were low when administered within 4 days after unprotected sexual intercourse but increased at 4–5 days' },
+        ],
+      },
+      {
+        id: 'ella',
+        title: 'Take ulipristal (ella)',
+        whose: 'you',
+        urgency: 'urgent',
+        stakes: 'Ulipristal (ella) works up to 120 hours (5 days) after sex, and better than levonorgestrel on days 3 to 5. It needs a prescription, which telehealth services and some pharmacists can provide quickly.',
+        window: { from: 'sex', span: { amount: 120, unit: 'hours' } },
+        actions: ['Ask a pharmacist, your clinic or an online prescriber for ella today.'],
+        afterClose: 'If your period is more than a week late, take a pregnancy test and talk to a clinician about your options.',
+        sources: [
+          { cite: 'FDA label, ella', title: 'ella (DailyMed)', url: ELLA_LABEL, quote: 'Take one tablet of ella orally as soon as possible within 120 hours (5 days) after unprotected intercourse' },
+          { cite: 'CDC U.S. SPR 2024', title: 'Emergency contraception', url: CDC_SPR_EC, quote: 'UPA has been observed to be more effective than the LNG formulation 3–5 days after unprotected sexual intercourse.' },
+        ],
+      },
+      {
+        id: 'iud',
+        title: 'Get a copper IUD put in',
+        whose: 'you',
+        urgency: 'urgent',
+        stakes: 'A copper IUD placed within 5 days of sex is highly effective emergency contraception, and it keeps preventing pregnancy for years.',
+        window: { from: 'sex', span: { amount: 5, unit: 'days' }, closesAt: 'exact' },
+        actions: ['Call a family planning clinic or your doctor and say you need a copper IUD for emergency contraception.'],
+        afterClose: 'If your period is more than a week late, take a pregnancy test and talk to a clinician about your options.',
+        sources: [
+          { cite: 'CDC U.S. SPR 2024', title: 'Emergency contraception', url: CDC_SPR_EC, quote: 'The Cu-IUD may be placed within 5 days of the first act of unprotected sexual intercourse as emergency contraception.' },
+        ],
+      },
+    ],
+    alsoKnow: ['Emergency contraception prevents a pregnancy from starting. It doesn’t end one.', 'If there was also a risk of HIV, see “You might have been exposed to HIV”: that window is 72 hours.'],
+    resources: [{ name: 'Bedsider (Power to Decide)', detail: 'Where to get emergency contraception', url: 'https://www.bedsider.org/' }],
+    related: ['hiv-exposure'],
+  },
+  {
+    id: 'sexual-assault',
+    title: 'You were sexually assaulted',
+    summary: 'What happened is not your fault. Some care only works within days, and you can get it without reporting to police.',
+    category: 'body',
+    sensitive: true,
+    keywords: ['rape', 'sexual assault', 'assaulted', 'raped', 'forensic exam', 'rape kit', 'sane exam', 'drugged'],
+    scope: 'the US Department of Justice national exam protocol (2024) and CDC guidelines',
+    checked: 'December 2026',
+    questions: [{ id: 'when', kind: 'datetime', label: 'When did it happen?', help: 'Your best guess is fine.', quick: ['now', '3h', 'yesterday', '2d'] }],
+    clocks: [
+      {
+        id: 'pep',
+        title: 'Ask about HIV PEP',
+        whose: 'you',
+        urgency: 'emergency',
+        stakes: 'Medicine that prevents HIV after an exposure (PEP) must start within 72 hours, and works best the sooner it starts.',
+        window: { from: 'when', span: { amount: 72, unit: 'hours' } },
+        actions: ['Go to an emergency room, or call the hotline below to find a hospital with a trained examiner. Ask about PEP, emergency contraception and medicine for infections.'],
+        afterClose: 'You can still get tested and treated for infections, and get care and support. It is never too late to get help.',
+        sources: [{ cite: 'CDC STI treatment guidelines', title: 'Sexual assault and abuse: adults and adolescents', url: CDC_STI_SA, quote: 'as soon as possible after and <72 hours after the assault' }],
+      },
+      {
+        id: 'ec',
+        title: 'Emergency contraception',
+        whose: 'you',
+        urgency: 'urgent',
+        stakes: 'If pregnancy is possible, emergency contraception is offered within 120 hours (5 days), and works best as soon as possible.',
+        window: { from: 'when', span: { amount: 120, unit: 'hours' } },
+        actions: ['Ask for it at the hospital, or get levonorgestrel (Plan B) at a pharmacy without a prescription.'],
+        afterClose: 'Take a pregnancy test if your period is late, and talk to a clinician or the hotline about your options.',
+        sources: [{ cite: 'DOJ National Protocol, 2024', title: 'A National Protocol for Sexual Assault Medical Forensic Examinations (3rd ed.)', url: DOJ_PROTOCOL, quote: 'Most programs offer emergency contraception if they are seen within 120 hours of the assault.' }],
+      },
+      {
+        id: 'exam',
+        title: 'Forensic medical exam',
+        whose: 'you',
+        urgency: 'urgent',
+        stakes:
+          'A sexual assault forensic exam gives medical care and can collect evidence, best within 5 days but sometimes longer. It must be free, and you don’t have to report to police or decide whether to.',
+        window: { from: 'when', span: { amount: 5, unit: 'days' }, closesAt: 'exact' },
+        actions: [
+          'Call the National Sexual Assault Hotline (1-800-656-4673) to find the nearest hospital with a trained examiner. Someone can go with you.',
+          'If you can, don’t shower or throw away clothes first, but go even if you have.',
+        ],
+        afterClose: 'Go anyway. Evidence can sometimes still be collected later, the time limits must not be used to refuse you care, and medical care is always available.',
+        sources: [
+          { cite: 'DOJ National Protocol, 2024', title: 'A National Protocol for Sexual Assault Medical Forensic Examinations (3rd ed.)', url: DOJ_PROTOCOL, quote: 'Sexual assault samples should be collected from any consenting patient seeking care as soon as possible and up to five (5) days or longer post-assault.' },
+          { cite: 'DOJ National Protocol, 2024', title: 'A National Protocol for Sexual Assault Medical Forensic Examinations (3rd ed.)', url: DOJ_PROTOCOL, quote: 'timeframes are offered only as a benchmark for consideration and should not be used as the basis to deny medical forensic care' },
+          { cite: 'DOJ National Protocol, 2024', title: 'A National Protocol for Sexual Assault Medical Forensic Examinations (3rd ed.)', url: DOJ_PROTOCOL, quote: 'to arrange for patients to receive examinations free of charge regardless of the level of their participation in the criminal justice process' },
+        ],
+      },
+    ],
+    resources: [{ name: 'National Sexual Assault Hotline (RAINN)', detail: 'Free, confidential, 24/7', phone: '1-800-656-4673', url: 'https://www.rainn.org/' }],
+    related: ['hiv-exposure', 'pregnancy-risk'],
+  },
+  {
+    id: 'animal-bite',
+    title: 'An animal bit or scratched you, or a bat was in your room',
+    summary: 'Any bite or scratch from a mammal, or waking up with a bat in the room, even with no bite you can see.',
+    category: 'body',
+    keywords: ['dog bite', 'cat bite', 'cat scratch', 'bat', 'bat in room', 'raccoon', 'rabies', 'animal bite', 'fox', 'skunk', 'tetanus'],
+    scope: 'CDC and WHO rabies guidance and CDC tetanus guidance',
+    checked: 'December 2026',
+    questions: [
+      { id: 'when', kind: 'datetime', label: 'When did it happen?', quick: ['now', '3h', 'yesterday', '2d'] },
+      {
+        id: 'animal',
+        kind: 'choice',
+        label: 'What animal?',
+        choices: [
+          { value: 'pet', label: 'A dog, cat or ferret' },
+          { value: 'bat', label: 'A bat (including one found in a room where someone was asleep)' },
+          { value: 'wild', label: 'A raccoon, skunk, fox, coyote or other wild animal' },
+          { value: 'small', label: 'A squirrel, rabbit, mouse, rat or other small rodent' },
+        ],
+        defaultValue: 'pet',
+      },
+    ],
+    clocks: [
+      {
+        id: 'wash',
+        title: 'Wash the wound for 15 minutes',
+        whose: 'you',
+        urgency: 'urgent',
+        openFrom: 'when',
+        stakes: 'Wash any bite or scratch right away with soap and water for at least 15 minutes. It’s one of the most effective things you can do against rabies and infection.',
+        actions: ['Wash with soap and running water (or water alone) for 15 minutes.'],
+        afterClose: 'Wash it now even if time has passed, then get it checked.',
+        sources: [
+          { cite: 'WHO', title: 'Rabies fact sheet', url: WHO_RABIES, quote: 'should immediately and always wash the wound with water and soap for at least 15 minutes' },
+          { cite: 'CDC Health Alert, Sept. 2026', title: 'Health Alert Network advisory 00533 (rabies)', url: CDC_HAN_533, quote: 'Wash any wounds immediately with water and soap (or water alone) for 15 minutes.' },
+        ],
+      },
+      {
+        id: 'rabies',
+        title: 'Get checked for rabies shots',
+        whose: 'you',
+        urgency: 'urgent',
+        openFrom: 'when',
+        stakes:
+          'Rabies is almost always fatal once symptoms start, but shots after an exposure prevent it. Doctors call it a medical urgency, not an emergency: go the same day. There’s no cutoff for starting while you have no symptoms, even after a delay.',
+        actions: [
+          'See a doctor, urgent care or emergency room today, and say what animal it was and where.',
+          'Call your local health department or animal control: they can test or watch the animal.',
+          'Any direct contact with a bat counts, as does waking up with a bat in the room, unless a bite can be ruled out. If you can do it safely without touching it, keep the bat for testing.',
+        ],
+        afterClose: 'If you were exposed and haven’t had shots, it’s still worth starting now. See a clinician today.',
+        sources: [
+          { cite: 'CDC (ACIP), 2008', title: 'Human rabies prevention: ACIP recommendations', url: ACIP_RABIES_2008, quote: 'Administration of rabies postexposure prophylaxis is a medical urgency, not a medical emergency' },
+          { cite: 'CDC', title: 'Rabies post-exposure prophylaxis', url: CDC_RABIES_PEP, quote: 'regardless of the interval between exposure and initiation of treatment' },
+          { cite: 'CDC', title: 'Rabies: clinical assessment', url: CDC_RABIES_DX, quote: 'They had direct contact with bats unless a bite or scratch can be definitively ruled out.' },
+          { cite: 'CDC, MMWR Jan. 2026', title: 'MMWR 75(2)', url: MMWR_BAT_2026, quote: 'who have slept in a room where a bat is present and are at increased risk for unrecognized exposure should receive PEP' },
+        ],
+      },
+      {
+        id: 'tetanus',
+        title: 'Check your tetanus shot',
+        whose: 'you',
+        urgency: 'standard',
+        openFrom: 'when',
+        stakes: 'For a wound that isn’t clean and minor, a tetanus booster is recommended if your last one was 5 or more years ago.',
+        actions: ['Ask about a tetanus booster at the same visit.'],
+        afterClose: 'Get the booster now if you’re due.',
+        sources: [{ cite: 'CDC', title: 'Tetanus: clinical guidance', url: CDC_TETANUS, quote: 'People with a complete tetanus primary series who received their last tetanus vaccine 5 or more years ago.' }],
+      },
+      {
+        id: 'observe',
+        title: 'The animal is watched for 10 days',
+        info: true,
+        whose: 'them',
+        urgency: 'standard',
+        appliesIf: { animal: 'pet' },
+        stakes:
+          'A healthy dog, cat or ferret that bit someone is usually confined and watched for 10 days. If it stays healthy, rabies shots aren’t needed for that bite.',
+        window: { from: 'when', span: { amount: 10, unit: 'days' } },
+        actions: ['Get the owner’s contact details and report the bite to animal control or the health department.'],
+        afterClose: 'If the animal stayed healthy for 10 days, rabies shots aren’t needed for this bite. If it got sick, died or ran off, tell your doctor and the health department now.',
+        sources: [
+          { cite: 'CDC (ACIP), 2008', title: 'Human rabies prevention: ACIP recommendations', url: ACIP_RABIES_2008, quote: 'A healthy domestic dog, cat, or ferret that bites a person should be confined and observed for 10 days' },
+          { cite: 'CDC Health Alert, Sept. 2026', title: 'Health Alert Network advisory 00533 (rabies)', url: CDC_HAN_533, quote: 'PEP is not recommended when the animal is available for a 10-day post-exposure observation' },
+        ],
+      },
+    ],
+    resources: [{ name: 'Your local health department', detail: 'Rabies questions and animal testing' }],
+  },
+  {
+    id: 'tick-bite',
+    title: 'You found a tick attached to you',
+    summary: 'A tick bit you and you’ve removed it, or you’re about to.',
+    category: 'body',
+    keywords: ['tick', 'tick bite', 'lyme', 'lyme disease', 'deer tick', 'blacklegged tick', 'doxycycline'],
+    scope: 'CDC clinician guidance on tick bites',
+    checked: 'December 2026',
+    questions: [{ id: 'removed', kind: 'datetime', label: 'When did you remove the tick?', quick: ['now', '3h', 'yesterday', '2d'] }],
+    clocks: [
+      {
+        id: 'lyme-dose',
+        title: 'Ask about a doxycycline dose',
+        whose: 'you',
+        urgency: 'standard',
+        stakes:
+          'Where Lyme disease is common, one dose of the antibiotic doxycycline can help prevent it if started within 72 hours of removing the tick. A clinician decides, based on the kind of tick, where you were, and whether it was attached for about 36 hours or more.',
+        window: { from: 'removed', span: { amount: 72, unit: 'hours' } },
+        actions: [
+          'Call your doctor or use telehealth. Say where you picked up the tick and roughly how long it was attached.',
+          'Save the tick in a sealed bag or on tape, or take a photo, so it can be identified.',
+        ],
+        afterClose: 'The single dose isn’t given after 72 hours. Watch for fever, rash or flu-like illness in the weeks after the bite, and see a clinician if any appear.',
+        sources: [
+          { cite: 'CDC clinician handout', title: 'Caring for patients after a tick bite', url: CDC_TICK_HANDOUT, quote: 'Prophylaxis can be started within 72 hours of tick removal.' },
+          { cite: 'CDC clinician handout', title: 'Caring for patients after a tick bite', url: CDC_TICK_HANDOUT, quote: 'The estimated time of attachment is ≥36 hours based on the degree of tick engorgement with blood or likely time of exposure to the tick' },
+        ],
+      },
+    ],
+    alsoKnow: [
+      'To remove a tick: grip it close to the skin with fine tweezers and pull upward with steady, even pressure. Don’t twist or jerk it.',
+      'Watch for fever, rash or flu-like illness in the weeks after a tick bite, and mention the bite to your clinician if you get sick.',
+    ],
+  },
+  {
+    id: 'measles',
+    title: 'You were around someone with measles',
+    summary: 'You shared a room or air with someone who has measles, or were told you were exposed.',
+    category: 'body',
+    keywords: ['measles', 'measles exposure', 'mmr', 'exposed to measles', 'immune globulin'],
+    scope: 'CDC measles guidance',
+    checked: 'December 2026',
+    questions: [{ id: 'exposure', kind: 'datetime', label: 'When were you first exposed?', help: 'If it was over several days, use the first day.', quick: ['now', 'yesterday', '2d', '3d'] }],
+    clocks: [
+      {
+        id: 'mmr',
+        title: 'Get an MMR shot',
+        whose: 'you',
+        urgency: 'urgent',
+        stakes: 'If you can’t show you’re immune to measles, an MMR vaccine dose within 72 hours of your first exposure can protect you.',
+        window: { from: 'exposure', span: { amount: 72, unit: 'hours' } },
+        actions: ['Call your doctor or the local health department today and say you were exposed to measles. Call ahead before going in, so you don’t expose others.'],
+        afterClose: 'An immune globulin shot within 6 days may still be an option (next clock). Get vaccinated anyway for future protection.',
+        sources: [{ cite: 'CDC', title: 'Measles vaccine recommendations', url: CDC_MEASLES_VAX, quote: 'MMR vaccine, if administered within 72 hours of initial measles exposure' }],
+      },
+      {
+        id: 'ig',
+        title: 'Immune globulin, if advised',
+        whose: 'you',
+        urgency: 'urgent',
+        stakes: 'For some people who can’t get the vaccine in time or can’t take it, an immune globulin shot within 6 days of exposure can help. Public health officials help decide who should get it.',
+        window: { from: 'exposure', span: { amount: 6, unit: 'days' } },
+        actions: ['Ask the health department or your doctor whether immune globulin is right for you or your child.'],
+        afterClose: 'Watch for symptoms and follow the health department’s instructions about staying home.',
+        sources: [{ cite: 'CDC', title: 'Measles vaccine recommendations', url: CDC_MEASLES_VAX, quote: 'Immunoglobulin (IG), if administered within 6 days of exposure' }],
+      },
+    ],
+    alsoKnow: ['If you get a fever, cough, runny nose, red eyes or a rash, call a doctor before going in so they can keep others from being exposed.'],
   },
 ];

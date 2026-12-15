@@ -5,7 +5,7 @@
   import { answersFor, doneFor, clock, zone, isSaved, save, forget, touch, setFast, route, work } from '../state.svelte';
   import { byId } from '../data';
   import { DateTime } from 'luxon';
-  import { momentLabel, dayLabel, durationWords, midSentence } from '../format';
+  import { momentLabel, dayLabel, durationWords, midSentence, inSentence } from '../format';
   import type { Question } from '../engine/types';
   import Ruler from './Ruler.svelte';
   import Plate from './Plate.svelte';
@@ -117,7 +117,7 @@
     lines.push('');
     for (const i of items) {
       const who = i.clock.whose === 'them' ? ' (their deadline)' : '';
-      if (i.status === 'open' || i.status === 'closing') lines.push(`- ${i.clock.title}${who}: closes ${momentLabel(i.closes!, now)}, in ${durationWords(i.remainingMs)}. Source: ${i.clock.sources[0]?.cite}`);
+      if (i.status === 'open' || i.status === 'closing') lines.push(`- ${i.clock.title}${who}: closes ${inSentence(momentLabel(i.closes!, now))}, in ${durationWords(i.remainingMs)}. Source: ${i.clock.sources[0]?.cite}`);
       else if (i.status === 'asap') lines.push(`- ${i.clock.title}: as soon as possible.`);
       else if (i.status === 'closed') lines.push(`- ${i.clock.title}: closed ${momentLabel(i.closes!, now)}. ${i.clock.afterClose}`);
       else if (i.status === 'done') lines.push(`- ${i.clock.title}: done.`);
@@ -196,7 +196,7 @@
       </h2>
       {#if first}
         <p class="first">
-          The first one closes {momentLabel(first.closes!, now)}, in {durationWords(first.remainingMs)}: {midSentence(first.clock.title)}.
+          The first one closes {inSentence(momentLabel(first.closes!, now))}, in {durationWords(first.remainingMs)}: {midSentence(first.clock.title)}.
         </p>
       {/if}
       <section class="print-only" aria-hidden="true">

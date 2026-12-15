@@ -3,7 +3,7 @@
   import { byId } from '../data';
   import { saved, forget, forgetAll, clock, zone, work } from '../state.svelte';
   import { evaluateSituation } from '../evaluate';
-  import { momentLabel, durationWords } from '../format';
+  import { momentLabel, durationWords, inSentence } from '../format';
   import Ruler from './Ruler.svelte';
 
   const now = $derived(clock.now);
@@ -48,7 +48,7 @@
           <a href="#/s/{e.s.id}"><strong>{e.s.title}</strong></a>
           {#if e.next}
             <span class="next">
-              Next: {e.next.clock.title}, closes {momentLabel(e.next.closes!, now)} (in {durationWords(e.next.remainingMs)})
+              Next: {e.next.clock.title}, closes {inSentence(momentLabel(e.next.closes!, now))} (in {durationWords(e.next.remainingMs)})
             </span>
           {:else}
             <span class="next">No open windows.</span>

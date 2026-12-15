@@ -1,7 +1,7 @@
 <script lang="ts">
   import { DateTime } from 'luxon';
   import type { Evaluated } from '../evaluate';
-  import { dayLabel, durationParts, durationWords, momentLabel } from '../format';
+  import { dayLabel, durationParts, durationWords, inSentence, momentLabel } from '../format';
   import { describeSpan } from '../engine/compute';
 
   let {
@@ -40,10 +40,10 @@
       </p>
       <p class="when">
         {#if item.status === 'closing'}<strong class="soon">Closing soon.</strong>{/if}
-        Closes {momentLabel(item.closes!, now)}
+        Closes {inSentence(momentLabel(item.closes!, now))}
       </p>
       {#if item.ideal && item.ideal > now}
-        <p class="ideal">Best by {momentLabel(item.ideal, now)} ({c.ideal?.label})</p>
+        <p class="ideal">Best by {inSentence(momentLabel(item.ideal, now))} ({c.ideal?.label})</p>
       {/if}
       {#if item.result?.extendedTo}
         <p class="note">If that day falls on a weekend or holiday, the rule gives until {momentLabel(item.result.extendedTo, now)}. Don't count on the extra day.</p>
@@ -68,7 +68,7 @@
   {:else if item.status === 'closed'}
     <div class="count">
       <p class="big closed">Closed</p>
-      <p class="when">This window closed {momentLabel(item.closes!, now)}, {durationWords(-item.remainingMs)} ago.</p>
+      <p class="when">This window closed {inSentence(momentLabel(item.closes!, now))}, {durationWords(-item.remainingMs)} ago.</p>
       <div class="after">
         <h4>What you can still do</h4>
         <p>{c.afterClose}</p>

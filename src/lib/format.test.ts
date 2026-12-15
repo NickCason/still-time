@@ -49,3 +49,14 @@ describe('midSentence', () => {
     expect(midSentence('Choose COBRA (or not)')).toBe('choose COBRA (or not)');
   });
 });
+
+describe('midnight deadlines say which night', () => {
+  const now = DateTime.fromISO('2026-12-14T21:00', { zone: 'America/Chicago' });
+  it('tonight / tomorrow night', () => {
+    expect(momentLabel(DateTime.fromISO('2026-12-15T00:00', { zone: 'America/Chicago' }), now)).toBe('Midnight tonight');
+    expect(momentLabel(DateTime.fromISO('2026-12-16T00:00', { zone: 'America/Chicago' }), now)).toBe('Midnight tomorrow night');
+  });
+  it('a later night is named', () => {
+    expect(momentLabel(DateTime.fromISO('2026-12-18T00:00', { zone: 'America/Chicago' }), now)).toBe('Midnight at the end of Thursday');
+  });
+});

@@ -44,7 +44,7 @@ Every clock quotes the primary text it's counted from: the eCFR, US Code, Federa
 - A Regulation E "business day" depends on your bank, and the regulator's own example counts a Saturday.
 - For skilled nursing, home health and hospice, Medicare's regulation and Medicare's manual state the fast-appeal deadline differently. The app computes both and shows the earlier.
 
-Where sources disagree or leave a gap, the app says so in "How we counted". Health situations are published only once every number has been checked the same way. Until then they are kept out of the repository.
+Where sources disagree or leave a gap, the app says so in "How we counted". Medical windows come from the newest guidance: the CDC's 2025 HIV PEP guideline, the AHA/ASA 2026 stroke guideline, IADT 2020 for teeth, burn associations, Poison Control and others. A number that couldn't be confirmed in a primary source doesn't ship as a clock. Five health situations researched for this release (chickenpox, hepatitis A, mpox, shingles, COVID-19) were held back for that reason.
 
 ## How it's built
 

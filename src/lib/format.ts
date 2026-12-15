@@ -70,6 +70,16 @@ function dayWord(d: DateTime, now: DateTime): string | null {
 
 /** "Tomorrow, 8:00 PM" · "Wednesday, December 16, 11:59 PM" · "February 17, 2027, 11:59 PM" */
 export function momentLabel(d: DateTime, now: DateTime): string {
+  // "Wednesday, 12:00 AM" is easy to misread as Wednesday night. Say which night.
+  if (d.hour === 0 && d.minute === 0) {
+    const night = d.minus({ days: 1 });
+    const diff = Math.round(night.startOf('day').diff(now.startOf('day'), 'days').days);
+    if (diff === 0) return 'Midnight tonight';
+    if (diff === -1) return 'Midnight last night';
+    if (diff === 1) return 'Midnight tomorrow night';
+    const name = Math.abs(diff) < 6 ? night.toLocaleString({ weekday: 'long' }) : night.toLocaleString(night.year === now.year ? { weekday: 'long', month: 'long', day: 'numeric' } : { month: 'long', day: 'numeric', year: 'numeric' });
+    return `Midnight at the end of ${name}`;
+  }
   const time = d.toLocaleString(DateTime.TIME_SIMPLE);
   const word = dayWord(d, now);
   if (word) return `${word}, ${time}`;
@@ -97,4 +107,9 @@ export function midSentence(title: string): string {
   const first = title.split(/\s+/)[0] ?? '';
   if (first.length > 1 && first === first.toUpperCase()) return title;
   return title.charAt(0).toLowerCase() + title.slice(1);
+}
+
+/** For use after a verb ("closes today, 11:59 PM"): lower-case relative words, keep weekday and month names. */
+export function inSentence(label: string): string {
+  return /^(Today|Tomorrow|Yesterday|Midnight)\b/.test(label) ? label.charAt(0).toLowerCase() + label.slice(1) : label;
 }
