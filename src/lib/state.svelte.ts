@@ -112,7 +112,9 @@ if (typeof window !== 'undefined') {
 export function setFast(fast: boolean) {
   if (clock.fast !== fast) {
     clock.fast = fast;
-    tick();
+    // Re-arm the timer outside the current update so state never changes mid-effect.
+    clearTimeout(timer);
+    timer = setTimeout(tick, 0);
   }
 }
 

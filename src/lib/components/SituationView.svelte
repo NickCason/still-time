@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onMount, tick } from 'svelte';
+  import { onDestroy, onMount, tick } from 'svelte';
   import type { Situation } from '../engine/types';
   import { evaluateSituation, visibleQuestions, type Evaluated } from '../evaluate';
   import { answersFor, doneFor, clock, zone, isSaved, save, forget, touch, setFast, route, work } from '../state.svelte';
@@ -55,10 +55,13 @@
     discreet = !!s.sensitive;
   });
 
+  // Tick every second once any open window is inside its last hour. Switching
+  // back off happens only when the page closes; doing it in the effect's
+  // cleanup re-ran the effect forever.
   $effect(() => {
     setFast(items.some((i) => (i.status === 'open' || i.status === 'closing') && i.remainingMs < 3_600_000));
-    return () => setFast(false);
   });
+  onDestroy(() => setFast(false));
 
   function setAnswer(id: string, v: string | boolean | undefined) {
     const a = answersFor(s.id);
@@ -171,6 +174,7 @@
     <p class="scope">Based on {s.scope}. Checked against the sources on {s.checked}.</p>
   </header>
 
+  {#snippet questionsBlock()}
   <section class="questions no-print" aria-label="What happened">
     {#each questions as q (q.id)}
       <div class="q">
@@ -182,7 +186,9 @@
       </div>
     {/each}
   </section>
+  {/snippet}
 
+  {#snippet clocksBlock()}
   {#if anyComputed}
     <section class="clocks" aria-labelledby="clocks-h">
       <h2 id="clocks-h">
@@ -226,7 +232,17 @@
       </div>
     </section>
   {:else}
-    <p class="prompt">Answer above and every deadline will appear here, counted to the minute.</p>
+    <p class="prompt">Answer the questions and every deadline will appear here, counted to the minute.</p>
+  {/if}
+  {/snippet}
+
+  <!-- In an emergency the time defaults to now, so what to do comes first and the time can be adjusted after. -->
+  {#if s.emergency}
+    {@render clocksBlock()}
+    {@render questionsBlock()}
+  {:else}
+    {@render questionsBlock()}
+    {@render clocksBlock()}
   {/if}
 
   {#if s.alsoKnow?.length}
