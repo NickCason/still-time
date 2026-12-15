@@ -1,0 +1,42 @@
+{
+  "name": "still-time",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "check": "svelte-check --tsconfig ./tsconfig.app.json && tsc -p tsconfig.node.json"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.13.0",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@tsconfig/svelte": "^5.0.9",
+    "@types/luxon": "^3.7.6",
+    "@types/node": "^26.6.12",
+    "@vite-pwa/assets-generator": "^2.0.0",
+    "playwright": "^1.49.1",
+    "svelte": "^5.61.0",
+    "svelte-check": "^4.8.0",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.3",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^4.1.12"
+  },
+  "dependencies": {
+    "@18f/us-federal-holidays": "^4.0.0",
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
+    "fuse.js": "^7.5.0",
+    "ics": "^3.13.2",
+    "luxon": "^3.7.2"
+  },
+  "description": "When something goes wrong, a clock starts. Still Time shows every deadline that started, counted to the minute, with its source. Private, offline, open source.",
+  "license": "MIT",
+  "homepage": "https://nickcason.github.io/still-time/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NickCason/still-time.git"
+  }
+}
